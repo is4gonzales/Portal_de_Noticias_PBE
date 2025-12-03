@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PortalNews</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>PortalNews</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="esportes.html">Esportes</a></li>
+        <li><a href="natureza.html">Natureza</a></li>
+        <li><a href="gastronomia.html">Gatronomia</a></li>
+        <li><a href="politica.html">Política</a></li>
+        <li><a href="entretenimento.html">Entretenimento</a></li>
+        <li><a href="clima.html">Clima</a></li>
+        <li><a href="passaTempo.html">PassaTempo</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <div class="search-bar">
+
+        <form action="/" method="GET" class="barra-pesquisa">
+  <input type="text" name="q" placeholder="Buscar notícias..." required>
+  <button type="submit">Pesquisar</button>
+</form>
+         </div>
+    </nav>
+          <!-- INÍCIO DO LOOP: Para cada notícia na lista... -->
+          <% noticias.forEach(function(item) { %>
+            <article class="card-noticia">
+              <!-- Lógica da Imagem: Se não tiver foto na API, usa uma padrão -->
+              <img src="<%= item.urlToImage || '/img/padrao.jpg' %>" alt="Imagem da notícia"
+                onerror="this.src='/img/padrao.jpg'" />
+            
+                <h3>
+                  <%= item.title %>
+                </h3>
+                <!-- Descrição (limita caso venha vazio) -->
+                <p>
+                  <%= item.description || 'Sem descrição disponível.' %>
+                </p>
+                <!-- Link para a notícia original -->
+                <a href="<%= item.url %>" target="_blank" class="botao">Ler Completa</a>
+            </article>
+            <% }); %>
+              <!-- FIM DO LOOP -->
+  </header>
+
+  <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <h2>PortalNews</h2>
+      <span class="close-btn" onclick="toggleSidebar()">x</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html">Início</a>
+      <a href="esportes.html">Esportes</a>
+      <a href="natureza.html">Natureza</a>
+      <a href="gastronomia.html">Gastronomia</a>
+      <a href="politica.html">Política</a>
+      <a href="entretenimento.html">Entretenimento</a>
+      <a href="clima.html">Clima</a>
+      <a href="passaTempo.html">PassaTempo</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </aside>
+
+   <main class="news-container">
+
+    <article class="main-article">
+      <img src="esporte.avif" alt="Noticias">
+      <strong><h1>Árbitro e VAR de São Paulo x Palmeiras são suspensos por 40 dias</h1></strong>
+       <p><strong> Abatti Abel e Ilbert Estevam são punidos pelo STJD; Dirigentes do Tricolor, Belmonte e Rui Costa são apenas advertidos</strong></p>
+      <p class="date">Publicado em 19 de Novembro de 2025</p>
+    </article>
+
+    
+    
+    <aside class="recent-news">
+      <h2>Últimas notícias</h2>
+      <ul>
+        <li>
+          <a href="#">Veja quem a Itália pode enfrentar na repescagem da Europa para a Copa do Mundo</a>
+          <span>12/11/2025</span>
+        </li>
+        <li>
+          <a href="#">Arrascaeta faz golaço de bicicleta, mas Uruguai é goleado pelos EUA.</a>
+          <span>05/11/2025</span>
+        </li>
+        <li>
+          <a href="#">Barcelona lança camisa inspirada em noite mágica de Ronaldinho.</a>
+          <span>01/11/2025</span>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="new-post">
+      <h2>Comentarios</h2>
+      <form class="post-form">
+        <textarea placeholder="Escreva aqui seu comentario..."></textarea>
+        <div class="post-actions">
+          <label for="imgUpload" class="upload-btn"><i class="fa fa-image"></i> Adicionar imagem</label>
+          <input type="file" id="imgUpload" hidden>
+          <button type="submit" class="publish-btn">Publicar</button>
+        </div>
+      </form>
+    </section>
+
+    
+
+    <article class="post">
+      <div class="post-header">
+        <img src="foto de perfil_ esporte.jpg" alt="foto de Perfil">
+        <div>
+          <h3>@paulo.santos015</h3>
+           <span>Publicado em 01 de Dezembro de 2025</span>
+        </div>
+      </div>
+      <p>Pô, mas tá certo mesmo. Aquele jogo foi cheio de erro 
+        feio da arbitragem. Suspenderam agora, mas já era tarde… 
+        o estrago no resultado já tinha sido feito.</p>
+       
+    
+      <div class="post-footer">
+        <button><i class="fa-regular fa-heart"></i> 🩷 Curtir</button>
+        <button><i class="fa-regular fa-comment"></i>💭 Comentar</button>
+        <button><i class="fa-solid fa-share"></i>📤 Compartilhar</button>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>© PortalNews</p>
+  </footer>
+
+</body>
+
+</html>
